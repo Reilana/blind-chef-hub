@@ -1,0 +1,27 @@
+.nav {
+  background-color: #1e293b;
+  color: #ffffff;
+  padding: 1rem;
+}
+
+.list {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.link {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.link:focus-visible {
+  outline: 2px solid #facc15;
+  outline-offset: 2px;
+}

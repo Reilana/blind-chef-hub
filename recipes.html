@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recipes - The Blind Chef</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div
+      class="a11y-controls"
+      role="region"
+      aria-label="Accessibility controls"
+      aria-describedby="a11y-controls-help"
+    >
+      <p id="a11y-controls-help" class="sr-only">
+        Use these controls to switch color scheme, high contrast colors, and larger text.
+      </p>
+      <button id="btn-dark-mode" aria-pressed="false">Dark Mode</button>
+      <button id="btn-high-contrast" aria-pressed="false">High Contrast</button>
+      <button id="btn-large-text" aria-pressed="false">Larger Text</button>
+    </div>
+
+    <header>
+      <h1>The Blind Chef</h1>
+      <p>Accessible recipes for everyone</p>
+    </header>
+
+    <nav aria-label="Site navigation" class="site-nav">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+      <ul id="primary-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="recipes.html" aria-current="page">Recipes</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+      <h2>All Recipes</h2>
+      <p class="page-intro">Browse our collection of accessible, step-by-step recipes.</p>
+      <ul class="recipe-grid">
+        <li>
+          <a href="pancakes.html" class="recipe-card">
+            <h3>Classic Pancakes</h3>
+            <p>Fluffy, golden pancakes — a simple breakfast staple ready in under 30 minutes.</p>
+            <dl class="card-meta">
+              <div><dt>Prep</dt><dd>10 min</dd></div>
+              <div><dt>Cook</dt><dd>15 min</dd></div>
+              <div><dt>Serves</dt><dd>4</dd></div>
+            </dl>
+          </a>
+        </li>
+        <li>
+          <a href="applepie.html" class="recipe-card">
+            <h3>Apple Pie</h3>
+            <p>Classic homemade apple pie with a golden, flaky crust and a warm, spiced filling.</p>
+            <dl class="card-meta">
+              <div><dt>Prep</dt><dd>30 min</dd></div>
+              <div><dt>Cook</dt><dd>50 min</dd></div>
+              <div><dt>Serves</dt><dd>8</dd></div>
+            </dl>
+          </a>
+        </li>
+      </ul>
+    </main>
+
+    <div
+      class="sr-only"
+      aria-live="polite"
+      aria-atomic="true"
+      id="announcer"
+    ></div>
+
+    <footer>
+      <p>&copy; 2026 The Blind Chef. All rights reserved.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
