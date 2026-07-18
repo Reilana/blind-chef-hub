@@ -41,9 +41,41 @@
       <ul id="primary-nav">
         <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="recipes.html">Recipes</a></li>
-        <li><a href="#">About</a></li>
       </ul>
     </nav>
+
+    <div class="search-container" role="search" aria-label="Recipe search">
+      <form id="search-form" class="search-form">
+        <div class="search-input-group">
+          <label for="search-input" class="sr-only">Search recipes</label>
+          <input 
+            type="text" 
+            id="search-input" 
+            class="search-input" 
+            placeholder="Search recipes..." 
+            aria-describedby="search-help"
+          />
+          <button type="submit" class="search-btn" aria-label="Search">Search</button>
+        </div>
+        <div class="search-filters">
+          <label for="prep-time-filter" class="sr-only">Filter by prep time</label>
+          <select id="prep-time-filter" class="filter-select">
+            <option value="">All Prep Times</option>
+            <option value="quick">Under 15 min</option>
+            <option value="medium">15-30 min</option>
+            <option value="long">Over 30 min</option>
+          </select>
+          <label for="serves-filter" class="sr-only">Filter by servings</label>
+          <select id="serves-filter" class="filter-select">
+            <option value="">All Servings</option>
+            <option value="1-2">1-2 people</option>
+            <option value="3-4">3-4 people</option>
+            <option value="5+">5+ people</option>
+          </select>
+        </div>
+        <p id="search-help" class="sr-only">Use the search box to find recipes and apply filters to narrow results.</p>
+      </form>
+    </div>
 
     <main id="main-content" tabindex="-1">
 
@@ -56,7 +88,7 @@
       <section aria-labelledby="featured-heading">
         <h2 id="featured-heading" class="section-heading">Featured Recipes</h2>
         <ul class="recipe-grid">
-          <li>
+          <li data-title="classic pancakes" data-prep="quick" data-serves="3-4">
             <a href="pancakes.html" class="recipe-card">
               <h3>Classic Pancakes</h3>
               <p>Fluffy, golden pancakes — a simple breakfast staple ready in under 30 minutes.</p>
@@ -67,7 +99,7 @@
               </dl>
             </a>
           </li>
-          <li>
+          <li data-title="apple pie" data-prep="long" data-serves="5+">
             <a href="applepie.html" class="recipe-card">
               <h3>Apple Pie</h3>
               <p>Classic homemade apple pie with a golden, flaky crust and a warm, spiced filling.</p>

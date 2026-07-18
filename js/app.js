@@ -110,6 +110,12 @@ if (btnDarkMode) {
         isDark = !isDark;
         applyDarkMode(isDark);
         setStoredFlag('darkMode', isDark);
+        if (announcer) {
+            announcer.textContent = '';
+            requestAnimationFrame(() => {
+                announcer.textContent = isDark ? 'Dark mode on.' : 'Dark mode off.';
+            });
+        }
     });
 }
 
@@ -128,12 +134,24 @@ if (btnHighContrast && btnLargeText) {
         const isActive = body.classList.toggle('high-contrast');
         btnHighContrast.setAttribute('aria-pressed', String(isActive));
         setStoredFlag('highContrast', isActive);
+        if (announcer) {
+            announcer.textContent = '';
+            requestAnimationFrame(() => {
+                announcer.textContent = isActive ? 'High contrast on.' : 'High contrast off.';
+            });
+        }
     });
 
     btnLargeText.addEventListener('click', () => {
         const isActive = body.classList.toggle('large-text');
         btnLargeText.setAttribute('aria-pressed', String(isActive));
         setStoredFlag('largeText', isActive);
+        if (announcer) {
+            announcer.textContent = '';
+            requestAnimationFrame(() => {
+                announcer.textContent = isActive ? 'Larger text on.' : 'Larger text off.';
+            });
+        }
     });
 }
 
@@ -203,6 +221,48 @@ function formatQty(n) {
     }
     return n.toFixed(1).replace(/\.0$/, '');
 }
+
+// --- Recipe Search & Filter (home page only) ---
+(function () {
+    const searchForm = document.getElementById('search-form');
+    if (!searchForm) return;
+
+    const searchInput = document.getElementById('search-input');
+    const prepFilter = document.getElementById('prep-time-filter');
+    const servesFilter = document.getElementById('serves-filter');
+    const recipeItems = document.querySelectorAll('.recipe-grid li[data-title]');
+    const ann = document.getElementById('announcer');
+
+    function filterRecipes() {
+        const query = searchInput.value.toLowerCase().trim();
+        const prep = prepFilter.value;
+        const serves = servesFilter.value;
+        let visible = 0;
+
+        recipeItems.forEach(item => {
+            const titleMatch = !query || item.dataset.title.includes(query);
+            const prepMatch = !prep || item.dataset.prep === prep;
+            const servesMatch = !serves || item.dataset.serves === serves;
+            const show = titleMatch && prepMatch && servesMatch;
+            item.hidden = !show;
+            if (show) visible++;
+        });
+
+        if (ann) {
+            ann.textContent = '';
+            requestAnimationFrame(() => {
+                ann.textContent = visible === recipeItems.length
+                    ? 'Showing all recipes.'
+                    : `${visible} recipe${visible !== 1 ? 's' : ''} found.`;
+            });
+        }
+    }
+
+    searchForm.addEventListener('submit', e => e.preventDefault());
+    searchInput.addEventListener('input', filterRecipes);
+    prepFilter.addEventListener('change', filterRecipes);
+    servesFilter.addEventListener('change', filterRecipes);
+})();
 
 function scaleText(text, ratio) {
     if (ratio === 1) return text;

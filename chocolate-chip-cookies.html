@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chocolate Chip Cookies - The Blind Chef</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div
+      class="a11y-controls"
+      role="region"
+      aria-label="Accessibility controls"
+      aria-describedby="a11y-controls-help"
+    >
+      <p id="a11y-controls-help" class="sr-only">
+        Use these controls to switch color scheme, high contrast colors, and larger text.
+      </p>
+      <button id="btn-dark-mode" aria-pressed="false">Dark Mode</button>
+      <button id="btn-high-contrast" aria-pressed="false">High Contrast</button>
+      <button id="btn-large-text" aria-pressed="false">Larger Text</button>
+    </div>
+
+    <header>
+      <h1>The Blind Chef</h1>
+      <p>Accessible recipes for everyone</p>
+    </header>
+
+    <nav aria-label="Site navigation" class="site-nav">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+      <ul id="primary-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="recipes.html" aria-current="page">Recipes</a></li>
+      </ul>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+      <article aria-labelledby="recipe-title">
+        <header>
+          <h2 id="recipe-title">Chocolate Chip Cookies</h2>
+          <p>Classic chewy chocolate chip cookies with crisp edges and soft centres. This recipe makes about two dozen cookies.</p>
+          <dl class="recipe-meta">
+            <div>
+              <dt>Prep time</dt>
+              <dd>20 minutes</dd>
+            </div>
+            <div>
+              <dt>Cook time</dt>
+              <dd>12 minutes per batch</dd>
+            </div>
+            <div>
+              <dt>Makes</dt>
+              <dd>24 cookies</dd>
+            </div>
+          </dl>
+          <div class="recipe-actions">
+            <div class="servings-scaler">
+              <label for="servings-input">Cookies</label>
+              <input type="number" id="servings-input" min="1" max="99" value="24" data-base="24" />
+            </div>
+            <button class="btn-print" type="button" onclick="window.print()">Print Recipe</button>
+          </div>
+        </header>
+
+        <section aria-labelledby="ingredients-heading">
+          <h3 id="ingredients-heading">Ingredients</h3>
+          <ul>
+            <li><label><input type="checkbox" /> <span>2 1/4 cups all-purpose flour</span></label></li>
+            <li><label><input type="checkbox" /> <span>1 teaspoon baking soda</span></label></li>
+            <li><label><input type="checkbox" /> <span>1 teaspoon salt</span></label></li>
+            <li><label><input type="checkbox" /> <span>1 cup (2 sticks) unsalted butter, softened to room temperature</span></label></li>
+            <li><label><input type="checkbox" /> <span>3/4 cup granulated sugar</span></label></li>
+            <li><label><input type="checkbox" /> <span>3/4 cup packed brown sugar</span></label></li>
+            <li><label><input type="checkbox" /> <span>2 large eggs</span></label></li>
+            <li><label><input type="checkbox" /> <span>2 teaspoons vanilla extract</span></label></li>
+            <li><label><input type="checkbox" /> <span>2 cups chocolate chips</span></label></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="instructions-heading" id="instructions-section">
+          <h3 id="instructions-heading">Instructions</h3>
+          <p id="instructions-help" class="sr-only">
+            To navigate cooking steps, place focus on a step and use left, right, home, and end
+            keys.
+          </p>
+          <ol id="instruction-steps" aria-describedby="instructions-help">
+            <li><label><input type="checkbox" /> <span>Preheat the oven to 375&deg;F (190&deg;C). Line two baking sheets with parchment paper.</span></label></li>
+            <li><label><input type="checkbox" /> <span>In a medium bowl, whisk together the flour, baking soda, and salt. Set aside.</span></label></li>
+            <li><label><input type="checkbox" /> <span>In a large bowl, beat the softened butter, granulated sugar, and brown sugar together until light and fluffy, about 3 minutes.</span></label></li>
+            <li><label><input type="checkbox" /> <span>Add the eggs one at a time, beating well after each addition. Mix in the vanilla extract.</span></label></li>
+            <li><label><input type="checkbox" /> <span>Gradually stir in the flour mixture until just combined. Do not overmix.</span></label></li>
+            <li><label><input type="checkbox" /> <span>Fold in the chocolate chips.</span></label></li>
+            <li><label><input type="checkbox" /> <span>Drop rounded tablespoons of dough onto the prepared baking sheets, spacing them about 2 inches apart.</span></label></li>
+            <li><label><input type="checkbox" /> <span>Bake for 9 to 12 minutes until the edges are golden but the centres still look slightly underdone. They will firm up as they cool.</span></label></li>
+            <li><label><input type="checkbox" /> <span>Let cookies cool on the baking sheet for 5 minutes before transferring to a wire rack.</span></label></li>
+          </ol>
+        </section>
+      </article>
+    </main>
+
+    <div
+      class="sr-only"
+      aria-live="polite"
+      aria-atomic="true"
+      id="announcer"
+    ></div>
+
+    <footer>
+      <p>&copy; 2026 The Blind Chef. All rights reserved.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Macaroni and Cheese - The Blind Chef</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div
+      class="a11y-controls"
+      role="region"
+      aria-label="Accessibility controls"
+      aria-describedby="a11y-controls-help"
+    >
+      <p id="a11y-controls-help" class="sr-only">
+        Use these controls to switch color scheme, high contrast colors, and larger text.
+      </p>
+      <button id="btn-dark-mode" aria-pressed="false">Dark Mode</button>
+      <button id="btn-high-contrast" aria-pressed="false">High Contrast</button>
+      <button id="btn-large-text" aria-pressed="false">Larger Text</button>
+    </div>
+
+    <header>
+      <h1>The Blind Chef</h1>
+      <p>Accessible recipes for everyone</p>
+    </header>
+
+    <nav aria-label="Site navigation" class="site-nav">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+      <ul id="primary-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="recipes.html" aria-current="page">Recipes</a></li>
+      </ul>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+      <article aria-labelledby="recipe-title">
+        <header>
+          <h2 id="recipe-title">Macaroni and Cheese</h2>
+          <p>Creamy homemade mac and cheese made with a proper roux and real cheddar. Comfort food at its best, ready in 35 minutes.</p>
+          <dl class="recipe-meta">
+            <div>
+              <dt>Prep time</dt>
+              <dd>15 minutes</dd>
+            </div>
+            <div>
+              <dt>Cook time</dt>
+              <dd>20 minutes</dd>
+            </div>
+            <div>
+              <dt>Servings</dt>
+              <dd>4</dd>
+            </div>
+          </dl>
+          <div class="recipe-actions">
+            <div class="servings-scaler">
+              <label for="servings-input">Servings</label>
+              <input type="number" id="servings-input" min="1" max="99" value="4" data-base="4" />
+            </div>
+            <button class="btn-print" type="button" onclick="window.print()">Print Recipe</button>
+          </div>
+        </header>
+
+        <section aria-labelledby="ingredients-heading">
+          <h3 id="ingredients-heading">Ingredients</h3>
+          <ul>
+            <li><label><input type="checkbox" /> <span>8 oz elbow macaroni</span></label></li>
+            <li><label><input type="checkbox" /> <span>2 tablespoons unsalted butter</span></label></li>
+            <li><label><input type="checkbox" /> <span>2 tablespoons all-purpose flour</span></label></li>
+            <li><label><input type="checkbox" /> <span>1 1/2 cups whole milk</span></label></li>
+            <li><label><input type="checkbox" /> <span>1 1/2 cups sharp cheddar cheese, shredded</span></label></li>
+            <li><label><input type="checkbox" /> <span>1/4 teaspoon mustard powder</span></label></li>
+            <li><label><input type="checkbox" /> <span>Salt and pepper to taste</span></label></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="instructions-heading" id="instructions-section">
+          <h3 id="instructions-heading">Instructions</h3>
+          <p id="instructions-help" class="sr-only">
+            To navigate cooking steps, place focus on a step and use left, right, home, and end
+            keys.
+          </p>
+          <ol id="instruction-steps" aria-describedby="instructions-help">
+            <li><label><input type="checkbox" /> <span>Cook the macaroni in a large pot of salted boiling water according to package directions until al dente. Drain and set aside.</span></label></li>
+            <li><label><input type="checkbox" /> <span>In the same pot, melt the butter over medium heat.</span></label></li>
+            <li><label><input type="checkbox" /> <span>Add the flour and whisk constantly for 1 to 2 minutes to cook out the raw flour taste. The mixture should look pale and bubbling.</span></label></li>
+            <li><label><input type="checkbox" /> <span>Gradually pour in the milk, whisking constantly to prevent lumps. Cook for 3 to 4 minutes, stirring, until the sauce thickens enough to coat the back of a spoon.</span></label></li>
+            <li><label><input type="checkbox" /> <span>Remove from heat. Stir in the shredded cheddar and mustard powder until the cheese is fully melted and smooth.</span></label></li>
+            <li><label><input type="checkbox" /> <span>Season with salt and pepper. Add the drained pasta and stir to coat evenly.</span></label></li>
+            <li><label><input type="checkbox" /> <span>Serve immediately. The sauce will thicken as it cools.</span></label></li>
+          </ol>
+        </section>
+      </article>
+    </main>
+
+    <div
+      class="sr-only"
+      aria-live="polite"
+      aria-atomic="true"
+      id="announcer"
+    ></div>
+
+    <footer>
+      <p>&copy; 2026 The Blind Chef. All rights reserved.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

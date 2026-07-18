@@ -1,0 +1,40 @@
+{
+  "defaults": {
+    "standard": "WCAG2AA",
+    "level": "error",
+    "timeout": 30000,
+    "wait": 1500,
+    "ignore": [
+      "WCAG2AA.Principle1.Guideline1_4.1_4_3.G18.Fail"
+    ],
+    "chromeLaunchConfig": {
+      "args": ["--no-sandbox", "--disable-setuid-sandbox"]
+    }
+  },
+  "urls": [
+    {
+      "url": "http://localhost:3000/",
+      "screenCapture": "pa11y-reports/home.png"
+    },
+    {
+      "url": "http://localhost:3000/recipes",
+      "screenCapture": "pa11y-reports/recipes.png"
+    },
+    {
+      "url": "http://localhost:3000/recipe/pancakes",
+      "screenCapture": "pa11y-reports/recipe-detail.png"
+    },
+    {
+      "url": "http://localhost:3000/recipe/chicken-tikka-masala",
+      "screenCapture": "pa11y-reports/recipe-detail-2.png"
+    },
+    {
+      "url": "http://localhost:3000/shopping-list",
+      "screenCapture": "pa11y-reports/shopping-list.png"
+    },
+    {
+      "url": "http://localhost:3000/about",
+      "screenCapture": "pa11y-reports/about.png"
+    }
+  ]
+}

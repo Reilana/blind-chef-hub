@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chicken Noodle Soup - The Blind Chef</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div
+      class="a11y-controls"
+      role="region"
+      aria-label="Accessibility controls"
+      aria-describedby="a11y-controls-help"
+    >
+      <p id="a11y-controls-help" class="sr-only">
+        Use these controls to switch color scheme, high contrast colors, and larger text.
+      </p>
+      <button id="btn-dark-mode" aria-pressed="false">Dark Mode</button>
+      <button id="btn-high-contrast" aria-pressed="false">High Contrast</button>
+      <button id="btn-large-text" aria-pressed="false">Larger Text</button>
+    </div>
+
+    <header>
+      <h1>The Blind Chef</h1>
+      <p>Accessible recipes for everyone</p>
+    </header>
+
+    <nav aria-label="Site navigation" class="site-nav">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+      <ul id="primary-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="recipes.html" aria-current="page">Recipes</a></li>
+      </ul>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+      <article aria-labelledby="recipe-title">
+        <header>
+          <h2 id="recipe-title">Chicken Noodle Soup</h2>
+          <p>A warming, nourishing soup with tender chicken, soft vegetables, and egg noodles in a rich broth. Worth every minute of prep.</p>
+          <dl class="recipe-meta">
+            <div>
+              <dt>Prep time</dt>
+              <dd>35 minutes</dd>
+            </div>
+            <div>
+              <dt>Cook time</dt>
+              <dd>45 minutes</dd>
+            </div>
+            <div>
+              <dt>Servings</dt>
+              <dd>6</dd>
+            </div>
+          </dl>
+          <div class="recipe-actions">
+            <div class="servings-scaler">
+              <label for="servings-input">Servings</label>
+              <input type="number" id="servings-input" min="1" max="99" value="6" data-base="6" />
+            </div>
+            <button class="btn-print" type="button" onclick="window.print()">Print Recipe</button>
+          </div>
+        </header>
+
+        <section aria-labelledby="ingredients-heading">
+          <h3 id="ingredients-heading">Ingredients</h3>
+          <ul>
+            <li><label><input type="checkbox" /> <span>1 lb chicken breasts or thighs, boneless and skinless</span></label></li>
+            <li><label><input type="checkbox" /> <span>3 medium carrots, sliced into rounds</span></label></li>
+            <li><label><input type="checkbox" /> <span>3 stalks celery, sliced</span></label></li>
+            <li><label><input type="checkbox" /> <span>1 medium onion, diced</span></label></li>
+            <li><label><input type="checkbox" /> <span>3 cloves garlic, minced</span></label></li>
+            <li><label><input type="checkbox" /> <span>6 cups chicken broth</span></label></li>
+            <li><label><input type="checkbox" /> <span>2 cups egg noodles</span></label></li>
+            <li><label><input type="checkbox" /> <span>2 tablespoons olive oil</span></label></li>
+            <li><label><input type="checkbox" /> <span>1 teaspoon dried thyme</span></label></li>
+            <li><label><input type="checkbox" /> <span>Salt and pepper to taste</span></label></li>
+            <li><label><input type="checkbox" /> <span>Fresh parsley, chopped, for serving</span></label></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="instructions-heading" id="instructions-section">
+          <h3 id="instructions-heading">Instructions</h3>
+          <p id="instructions-help" class="sr-only">
+            To navigate cooking steps, place focus on a step and use left, right, home, and end
+            keys.
+          </p>
+          <ol id="instruction-steps" aria-describedby="instructions-help">
+            <li><label><input type="checkbox" /> <span>Heat the olive oil in a large pot over medium heat. Add the onion, carrots, and celery. Cook for 5 to 6 minutes, stirring occasionally, until the onion is softened.</span></label></li>
+            <li><label><input type="checkbox" /> <span>Add the garlic and thyme. Cook for 1 minute until fragrant.</span></label></li>
+            <li><label><input type="checkbox" /> <span>Add the chicken broth and bring to a gentle boil.</span></label></li>
+            <li><label><input type="checkbox" /> <span>Add the whole chicken breasts or thighs. Reduce heat to a simmer and cook for 20 to 25 minutes until the chicken is cooked through.</span></label></li>
+            <li><label><input type="checkbox" /> <span>Remove the chicken from the pot and shred it using two forks. Return the shredded chicken to the pot.</span></label></li>
+            <li><label><input type="checkbox" /> <span>Add the egg noodles and cook for 6 to 8 minutes until tender.</span></label></li>
+            <li><label><input type="checkbox" /> <span>Taste and season with salt and pepper. Ladle into bowls and top with fresh parsley.</span></label></li>
+          </ol>
+        </section>
+      </article>
+    </main>
+
+    <div
+      class="sr-only"
+      aria-live="polite"
+      aria-atomic="true"
+      id="announcer"
+    ></div>
+
+    <footer>
+      <p>&copy; 2026 The Blind Chef. All rights reserved.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

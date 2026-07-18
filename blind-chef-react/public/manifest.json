@@ -1,6 +1,7 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "Blind Chef",
+  "name": "The Blind Chef — Accessible Recipes",
+  "description": "Step-by-step recipes built for screen readers, keyboard navigation, and high-contrast display.",
   "icons": [
     {
       "src": "favicon.ico",
@@ -18,8 +19,10 @@
       "sizes": "512x512"
     }
   ],
-  "start_url": ".",
+  "start_url": "/",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#9f2f14",
+  "background_color": "#f8f6ef",
+  "categories": ["food", "lifestyle"],
+  "lang": "en"
 }

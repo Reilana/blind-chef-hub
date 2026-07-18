@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beef Tacos - The Blind Chef</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div
+      class="a11y-controls"
+      role="region"
+      aria-label="Accessibility controls"
+      aria-describedby="a11y-controls-help"
+    >
+      <p id="a11y-controls-help" class="sr-only">
+        Use these controls to switch color scheme, high contrast colors, and larger text.
+      </p>
+      <button id="btn-dark-mode" aria-pressed="false">Dark Mode</button>
+      <button id="btn-high-contrast" aria-pressed="false">High Contrast</button>
+      <button id="btn-large-text" aria-pressed="false">Larger Text</button>
+    </div>
+
+    <header>
+      <h1>The Blind Chef</h1>
+      <p>Accessible recipes for everyone</p>
+    </header>
+
+    <nav aria-label="Site navigation" class="site-nav">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+      <ul id="primary-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="recipes.html" aria-current="page">Recipes</a></li>
+      </ul>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+      <article aria-labelledby="recipe-title">
+        <header>
+          <h2 id="recipe-title">Beef Tacos</h2>
+          <p>Seasoned ground beef in warm tortillas with all your favourite toppings. A quick, crowd-pleasing dinner any night of the week.</p>
+          <dl class="recipe-meta">
+            <div>
+              <dt>Prep time</dt>
+              <dd>20 minutes</dd>
+            </div>
+            <div>
+              <dt>Cook time</dt>
+              <dd>15 minutes</dd>
+            </div>
+            <div>
+              <dt>Servings</dt>
+              <dd>4</dd>
+            </div>
+          </dl>
+          <div class="recipe-actions">
+            <div class="servings-scaler">
+              <label for="servings-input">Servings</label>
+              <input type="number" id="servings-input" min="1" max="99" value="4" data-base="4" />
+            </div>
+            <button class="btn-print" type="button" onclick="window.print()">Print Recipe</button>
+          </div>
+        </header>
+
+        <section aria-labelledby="ingredients-heading">
+          <h3 id="ingredients-heading">Ingredients</h3>
+          <ul>
+            <li><label><input type="checkbox" /> <span>1 lb ground beef</span></label></li>
+            <li><label><input type="checkbox" /> <span>8 small corn or flour tortillas</span></label></li>
+            <li><label><input type="checkbox" /> <span>1 packet taco seasoning</span></label></li>
+            <li><label><input type="checkbox" /> <span>1/2 cup water</span></label></li>
+            <li><label><input type="checkbox" /> <span>1 cup shredded cheddar or Mexican blend cheese</span></label></li>
+            <li><label><input type="checkbox" /> <span>1 cup shredded lettuce</span></label></li>
+            <li><label><input type="checkbox" /> <span>1 tomato, diced</span></label></li>
+            <li><label><input type="checkbox" /> <span>Sour cream and salsa to serve</span></label></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="instructions-heading" id="instructions-section">
+          <h3 id="instructions-heading">Instructions</h3>
+          <p id="instructions-help" class="sr-only">
+            To navigate cooking steps, place focus on a step and use left, right, home, and end
+            keys.
+          </p>
+          <ol id="instruction-steps" aria-describedby="instructions-help">
+            <li><label><input type="checkbox" /> <span>Prepare your toppings: shred the lettuce, dice the tomato, and set everything out within reach.</span></label></li>
+            <li><label><input type="checkbox" /> <span>Cook the ground beef in a large skillet over medium-high heat, breaking it up as it browns. Cook for 6 to 8 minutes until no pink remains. Drain any excess fat.</span></label></li>
+            <li><label><input type="checkbox" /> <span>Add the taco seasoning packet and water to the beef. Stir to combine and simmer for 3 to 4 minutes until the sauce thickens.</span></label></li>
+            <li><label><input type="checkbox" /> <span>Warm the tortillas in a dry skillet for about 30 seconds per side, or wrap them in a damp paper towel and microwave for 30 seconds.</span></label></li>
+            <li><label><input type="checkbox" /> <span>Spoon the beef mixture into each tortilla. Add cheese, lettuce, tomato, sour cream, and salsa to taste.</span></label></li>
+            <li><label><input type="checkbox" /> <span>Serve immediately while the tortillas are warm.</span></label></li>
+          </ol>
+        </section>
+      </article>
+    </main>
+
+    <div
+      class="sr-only"
+      aria-live="polite"
+      aria-atomic="true"
+      id="announcer"
+    ></div>
+
+    <footer>
+      <p>&copy; 2026 The Blind Chef. All rights reserved.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
