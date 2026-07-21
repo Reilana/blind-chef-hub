@@ -101,7 +101,7 @@ if (btnDarkMode) {
     if (storedValue !== null) {
         applyDarkMode(isDark);
     } else {
-        // No saved preference — follow system, but don't set data-theme so the
+        // No saved preference: follow system, but don't set data-theme so the
         // prefers-color-scheme media query stays in control.
         btnDarkMode.setAttribute('aria-pressed', String(systemDark));
     }

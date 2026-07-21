@@ -28,7 +28,7 @@ const RecipeList: React.FC<Props> = ({ recipes, favorites, onToggleFavorite }) =
             className="bg-chef-surface dark:bg-chef-dark-surface border border-chef-border dark:border-chef-dark-border rounded-xl shadow-md border-l-4 border-l-chef-accent dark:border-l-chef-dark-accent flex flex-col justify-between p-6 group"
           >
             <div>
-              {/* Title — the primary link for the card */}
+              {/* Title: the primary link for the card */}
               <div className="flex items-start justify-between gap-2 mb-2">
                 <h2 className="font-heading text-2xl text-chef-strong dark:text-chef-dark-strong leading-tight">
                   <Link

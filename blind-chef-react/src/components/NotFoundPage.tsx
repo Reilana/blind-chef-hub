@@ -4,7 +4,7 @@ import { usePageMeta } from '../utils/usePageMeta';
 
 const NotFoundPage: React.FC = () => {
   usePageMeta({
-    title: 'Page Not Found — The Blind Chef',
+    title: 'Page Not Found: The Blind Chef',
     description:
       "The page you're looking for doesn't exist. Head back to The Blind Chef's accessible recipe collection.",
   });
@@ -18,7 +18,7 @@ const NotFoundPage: React.FC = () => {
         Page not found
       </h1>
       <p className="text-chef-muted dark:text-chef-dark-muted text-lg mb-8">
-        The page you're looking for doesn't exist — it may have moved or the URL may be wrong.
+        The page you're looking for doesn't exist. It may have moved or the URL may be wrong.
       </p>
       <Link
         to="/"

@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import SiteHeader from './components/SiteHeader';
 import Footer from './components/Footer';
 
-// SiteHeader and Footer have no router dependency — straightforward to test.
+// SiteHeader and Footer have no router dependency, so they're straightforward to test.
 // Full App rendering is skipped because react-router-dom v7 uses ES module
 // exports that CRA's Jest resolver doesn't support without ejecting.
 

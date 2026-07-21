@@ -53,8 +53,8 @@ const RecipeTimer: React.FC<Props> = ({ prepMins, cookMins }) => {
   };
 
   const presets = [
-    prepMins > 0 && { label: `Prep — ${prepMins} min`, mins: prepMins },
-    cookMins > 0 && { label: `Cook — ${cookMins} min`, mins: cookMins },
+    prepMins > 0 && { label: `Prep: ${prepMins} min`, mins: prepMins },
+    cookMins > 0 && { label: `Cook: ${cookMins} min`, mins: cookMins },
   ].filter(Boolean) as { label: string; mins: number }[];
 
   const progress = totalSecs > 0 ? ((totalSecs - timeLeft) / totalSecs) * 100 : 0;

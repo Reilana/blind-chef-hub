@@ -46,9 +46,9 @@ function RecipeDetailRoute() {
 
 function RecipesListPage() {
   usePageMeta({
-    title: 'All Recipes — The Blind Chef',
+    title: 'All Recipes: The Blind Chef',
     description:
-      'Browse 30 accessible recipes across Breakfast, Lunch, Dinner, Dessert, and Snack — filter by category, difficulty, and dietary need.',
+      'Browse 30 accessible recipes across Breakfast, Lunch, Dinner, Dessert, and Snack. Filter by category, difficulty, and dietary need.',
   });
   const [searchQuery, setSearchQuery]               = useState('');
   const [selectedCategory, setSelectedCategory]     = useState<Recipe['category'] | ''>('');

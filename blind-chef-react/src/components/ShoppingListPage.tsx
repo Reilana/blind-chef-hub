@@ -5,7 +5,7 @@ import { usePageMeta } from '../utils/usePageMeta';
 
 const ShoppingListPage: React.FC = () => {
   usePageMeta({
-    title: 'Shopping List — The Blind Chef',
+    title: 'Shopping List: The Blind Chef',
     description: 'Your saved ingredients from The Blind Chef recipes, ready to take to the store.',
   });
   const { items, removeRecipe, clearAll } = useShoppingList();

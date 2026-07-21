@@ -1,4 +1,4 @@
-/* The Blind Chef — service worker
+/* The Blind Chef: service worker
    Strategy:
      - Navigation requests: network-first, fall back to cached root
      - Same-origin static assets: cache-first, then network

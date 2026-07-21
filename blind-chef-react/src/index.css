@@ -20,7 +20,7 @@
   --chef-dark-border:  #7f6c58;
 }
 
-/* ── High contrast — light mode ────────────────────────────────────────────── */
+/* ── High contrast: light mode ────────────────────────────────────────────── */
 html.high-contrast:not(.dark) {
   --chef-bg:      #ffffff;
   --chef-bgtop:   #ffffff;
@@ -31,7 +31,7 @@ html.high-contrast:not(.dark) {
   --chef-border:  #000000;
 }
 
-/* ── High contrast — dark mode ─────────────────────────────────────────────── */
+/* ── High contrast: dark mode ─────────────────────────────────────────────── */
 html.high-contrast.dark {
   --chef-dark-bg:      #000000;
   --chef-dark-surface: #000000;

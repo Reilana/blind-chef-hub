@@ -98,7 +98,7 @@ const CookingMode: React.FC<Props> = ({ recipe, onClose }) => {
           ← Prev
         </button>
 
-        {/* Step dots — only shown when ≤ 12 steps */}
+        {/* Step dots: only shown when ≤ 12 steps */}
         {total <= 12 && (
           <div className="flex gap-1.5 flex-wrap justify-center" aria-hidden="true">
             {recipe.steps.map((_, i) => (

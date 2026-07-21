@@ -23,7 +23,7 @@ const RecipeDetail: React.FC = () => {
   const recipe = ALL_RECIPES.find((r) => r.id === id);
 
   usePageMeta({
-    title: recipe ? `${recipe.title} — The Blind Chef` : 'Recipe Not Found — The Blind Chef',
+    title: recipe ? `${recipe.title}: The Blind Chef` : 'Recipe Not Found: The Blind Chef',
     description: recipe?.description ?? 'Accessible step-by-step recipe from The Blind Chef.',
   });
 
@@ -89,7 +89,7 @@ const RecipeDetail: React.FC = () => {
         setTimeout(() => setSharedMsg(''), 3000);
       }
     } catch {
-      // user cancelled — do nothing
+      // user cancelled: do nothing
     }
   };
 
@@ -395,7 +395,7 @@ const RecipeDetail: React.FC = () => {
         )}
       </main>
 
-      {/* Cooking mode overlay — fixed full-screen, rendered outside <main> */}
+      {/* Cooking mode overlay: fixed full-screen, rendered outside <main> */}
       {cookingMode && (
         <CookingMode recipe={recipe} onClose={() => setCookingMode(false)} />
       )}

@@ -10,9 +10,9 @@ const featuredRecipes = ALL_RECIPES.filter((r) => FEATURED_IDS.includes(r.id));
 
 const HomePage: React.FC = () => {
   usePageMeta({
-    title: 'The Blind Chef — Accessible Recipes for Everyone',
+    title: 'The Blind Chef: Accessible Recipes for Everyone',
     description:
-      'Step-by-step recipes designed for screen readers, keyboard navigation, and high-contrast display — accessible cooking for everyone.',
+      'Step-by-step recipes designed for screen readers, keyboard navigation, and high-contrast display: accessible cooking for everyone.',
   });
   const { recentIds } = useRecentlyViewed();
   const recentRecipes = recentIds
@@ -34,7 +34,7 @@ const HomePage: React.FC = () => {
         </h2>
         <p className="text-chef-muted dark:text-chef-dark-muted text-lg max-w-2xl mx-auto mb-8">
           Step-by-step recipes designed with clarity, screen readers, and keyboard navigation
-          in mind — so anyone can cook with confidence.
+          in mind, so anyone can cook with confidence.
         </p>
         <Link
           to="/recipes"

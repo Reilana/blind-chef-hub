@@ -10,7 +10,7 @@ const RouteAnnouncer: React.FC = () => {
   const firstRender = useRef(true);
 
   useEffect(() => {
-    // Skip the very first mount — the browser already announced the initial page load.
+    // Skip the very first mount: the browser already announced the initial page load.
     if (firstRender.current) {
       firstRender.current = false;
       return;
