@@ -39,6 +39,8 @@ body {
   --color-border: #cebda0;
   --color-accent: #9f2f14;
   --color-accent-strong: #7a220f;
+  /* Text on accent- or focus-filled backgrounds (buttons, skip link) */
+  --color-on-fill: #ffffff;
   --color-focus: #005fcc;
   --shadow-soft: 0 8px 24px rgba(64, 38, 11, 0.12);
   --radius-sm: 0.5rem;
@@ -78,7 +80,7 @@ body {
   left: var(--space-3);
   z-index: 1000;
   background: var(--color-focus);
-  color: #ffffff;
+  color: var(--color-on-fill);
   padding: var(--space-2) var(--space-3);
   border-radius: 0 0 var(--radius-sm) var(--radius-sm);
   font-family: var(--font-body);
@@ -303,7 +305,7 @@ article section li.is-done label span {
 .a11y-controls button:focus-visible,
 .a11y-controls button[aria-pressed="true"] {
   background: var(--color-accent-strong);
-  color: #ffffff;
+  color: var(--color-on-fill);
 }
 
 footer {
@@ -333,6 +335,7 @@ body.high-contrast {
   --color-border: #f6f6f6;
   --color-accent: #ffca3a;
   --color-accent-strong: #ffd85f;
+  --color-on-fill: #000000;
   --color-focus: #9ad5ff;
   --shadow-soft: none;
   background: #080808;
@@ -356,6 +359,34 @@ body.high-contrast #instruction-steps li.is-current-step {
   box-shadow: inset 0 0 0 1px var(--color-accent);
 }
 
+/* Settings buttons: yellow text needs the dark surface, not the light-mode cream */
+body.high-contrast .a11y-controls button,
+body.high-contrast .nav-toggle {
+  background: var(--color-surface);
+}
+
+body.high-contrast .a11y-controls button:hover,
+body.high-contrast .a11y-controls button:focus-visible,
+body.high-contrast .a11y-controls button[aria-pressed="true"] {
+  background: var(--color-accent-strong);
+}
+
+/* The yellow-filled main button keeps black text; the blue link colour above is only for plain links */
+body.high-contrast a.btn-primary {
+  color: var(--color-on-fill);
+}
+
+body.high-contrast a.btn-primary:hover,
+body.high-contrast a.btn-primary:focus-visible {
+  color: var(--color-accent-strong);
+}
+
+/* --shadow-soft is "none" here, which cancels the whole card focus shadow, so draw an outline */
+body.high-contrast .recipe-card:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
 /* === Manual dark mode toggle (data-theme on <html>) === */
 /* Setting on html = :root so all var() references throughout the sheet update automatically */
 html[data-theme="dark"] {
@@ -369,6 +400,7 @@ html[data-theme="dark"] {
   --color-accent: #f87f4f;
   --color-accent-strong: #ffa270;
   --color-focus: #7eb8ff;
+  --color-on-fill: #1a0f08;
   --shadow-soft: 0 6px 16px rgba(0, 0, 0, 0.45);
 }
 
@@ -399,7 +431,7 @@ html[data-theme="dark"] .a11y-controls button:hover,
 html[data-theme="dark"] .a11y-controls button:focus-visible,
 html[data-theme="dark"] .a11y-controls button[aria-pressed="true"] {
   background: var(--color-accent-strong);
-  color: #ffffff;
+  color: var(--color-on-fill);
 }
 
 @media (max-width: 640px) {
@@ -455,6 +487,7 @@ html[data-theme="dark"] .a11y-controls button[aria-pressed="true"] {
     --color-accent: #f87f4f;
     --color-accent-strong: #ffa270;
     --color-focus: #7eb8ff;
+    --color-on-fill: #1a0f08;
     --shadow-soft: 0 6px 16px rgba(0, 0, 0, 0.45);
   }
 
@@ -477,7 +510,7 @@ html[data-theme="dark"] .a11y-controls button[aria-pressed="true"] {
   body:not(.high-contrast) .a11y-controls button:focus-visible,
   body:not(.high-contrast) .a11y-controls button[aria-pressed="true"] {
     background: var(--color-accent-strong);
-    color: #ffffff;
+    color: var(--color-on-fill);
   }
 
   /* Forced light mode: user toggled light while system is dark */
@@ -492,6 +525,7 @@ html[data-theme="dark"] .a11y-controls button[aria-pressed="true"] {
     --color-accent: #9f2f14;
     --color-accent-strong: #7a220f;
     --color-focus: #005fcc;
+    --color-on-fill: #ffffff;
     --shadow-soft: 0 8px 24px rgba(64, 38, 11, 0.12);
     background:
       radial-gradient(1200px 500px at 10% -10%, rgba(159, 47, 20, 0.14), transparent 55%),
@@ -508,6 +542,12 @@ html[data-theme="dark"] .a11y-controls button[aria-pressed="true"] {
   html[data-theme="light"] .nav-toggle {
     background: #fffef9;
     color: var(--color-accent-strong);
+  }
+
+  /* Without this the current step keeps its dark-mode background under light text colours */
+  html[data-theme="light"] body:not(.high-contrast) #instruction-steps li.is-current-step {
+    background: #fff1db;
+    box-shadow: inset 0 0 0 1px rgba(159, 47, 20, 0.18);
   }
 }
 
@@ -572,7 +612,7 @@ html[data-theme="dark"] .a11y-controls button[aria-pressed="true"] {
 .btn-print:hover,
 .btn-print:focus-visible {
   background: var(--color-accent-strong);
-  color: #ffffff;
+  color: var(--color-on-fill);
 }
 
 /* === Recipe Index === */
@@ -745,7 +785,7 @@ html[data-theme="dark"] .a11y-controls button[aria-pressed="true"] {
   border-radius: var(--radius-sm);
   border: 2px solid var(--color-accent-strong);
   background: var(--color-accent-strong);
-  color: #ffffff;
+  color: var(--color-on-fill);
   font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 700;
