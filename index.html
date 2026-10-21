@@ -10,7 +10,7 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/style.css?v=202610202320" />
   </head>
   <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -89,28 +89,31 @@
         <h2 id="featured-heading" class="section-heading">Featured Recipes</h2>
         <ul class="recipe-grid">
           <li data-title="classic pancakes" data-prep="quick" data-serves="3-4">
-            <a href="pancakes.html" class="recipe-card">
-              <h3>Classic Pancakes</h3>
+            <div class="recipe-card">
+              <h3><a href="pancakes.html">Classic Pancakes</a></h3>
               <p>Fluffy, golden pancakes: a simple breakfast staple ready in under 30 minutes.</p>
               <dl class="card-meta">
                 <div><dt>Prep</dt><dd>10 min</dd></div>
                 <div><dt>Cook</dt><dd>15 min</dd></div>
                 <div><dt>Serves</dt><dd>4</dd></div>
               </dl>
-            </a>
+            </div>
           </li>
           <li data-title="apple pie" data-prep="long" data-serves="5+">
-            <a href="applepie.html" class="recipe-card">
-              <h3>Apple Pie</h3>
+            <div class="recipe-card">
+              <h3><a href="applepie.html">Apple Pie</a></h3>
               <p>Classic homemade apple pie with a golden, flaky crust and a warm, spiced filling.</p>
               <dl class="card-meta">
                 <div><dt>Prep</dt><dd>30 min</dd></div>
                 <div><dt>Cook</dt><dd>50 min</dd></div>
                 <div><dt>Serves</dt><dd>8</dd></div>
               </dl>
-            </a>
+            </div>
           </li>
         </ul>
+        <p id="search-no-results" class="search-no-results" hidden>
+          No recipes match your search. Try another word or clear the filters.
+        </p>
       </section>
 
     </main>
@@ -126,6 +129,6 @@
       <p>&copy; 2026 The Blind Chef. All rights reserved.</p>
     </footer>
 
-    <script src="js/app.js"></script>
+    <script src="js/app.js?v=202610202320"></script>
   </body>
 </html>

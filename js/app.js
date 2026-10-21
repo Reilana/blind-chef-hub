@@ -1,69 +1,63 @@
 // --- Instruction Step Navigation ---
+// Roving tabindex on the step checkboxes: only the current step's checkbox is in the
+// Tab order, so Tab moves past the whole list in one stop. Arrow keys, Home, and End
+// move between steps. The checkbox is the focus target (not the <li>), so there is
+// never a focusable element nested inside another one.
 const steps = Array.from(document.querySelectorAll('#instruction-steps li'));
-const instructionsSection = document.getElementById('instructions-section');
+const stepBoxes = steps.map((step) => step.querySelector('input[type="checkbox"]'));
+const stepList = document.getElementById('instruction-steps');
 const announcer = document.getElementById('announcer');
 const navToggle = document.querySelector('.nav-toggle');
 const primaryNav = document.getElementById('primary-nav');
 let currentStepIndex = 0;
 
-if (steps.length > 0 && instructionsSection && announcer) {
-    steps.forEach((step) => {
-        step.setAttribute('tabindex', '-1');
+function announce(message) {
+    if (!announcer) return;
+    announcer.textContent = '';
+    requestAnimationFrame(() => {
+        announcer.textContent = message;
     });
+}
 
-    steps[0].setAttribute('tabindex', '0');
+if (steps.length > 0 && stepList && stepBoxes.every(Boolean)) {
+    stepBoxes.forEach((box, index) => {
+        box.tabIndex = index === 0 ? 0 : -1;
+        // Clicking a step or tabbing back into the list keeps the roving state in sync
+        box.addEventListener('focus', () => setCurrentStep(index));
+    });
     steps[0].classList.add('is-current-step');
 
-    steps.forEach((step, index) => {
-        step.addEventListener('click', () => {
-            updateStep(index);
-        });
-    });
-
-    instructionsSection.addEventListener('keydown', (event) => {
+    stepList.addEventListener('keydown', (event) => {
         const { key } = event;
-        if (key !== 'ArrowRight' && key !== 'ArrowLeft' && key !== 'Home' && key !== 'End') {
+        let nextIndex;
+
+        if (key === 'ArrowDown' || key === 'ArrowRight') {
+            nextIndex = (currentStepIndex + 1) % steps.length;
+        } else if (key === 'ArrowUp' || key === 'ArrowLeft') {
+            nextIndex = (currentStepIndex - 1 + steps.length) % steps.length;
+        } else if (key === 'Home') {
+            nextIndex = 0;
+        } else if (key === 'End') {
+            nextIndex = steps.length - 1;
+        } else {
             return;
         }
 
         event.preventDefault();
-
-        if (key === 'Home') {
-            updateStep(0);
-            return;
-        }
-
-        if (key === 'End') {
-            updateStep(steps.length - 1);
-            return;
-        }
-
-        const delta = key === 'ArrowRight' ? 1 : -1;
-        const nextIndex = (currentStepIndex + delta + steps.length) % steps.length;
-        updateStep(nextIndex);
+        stepBoxes[nextIndex].focus();
+        // The checkbox label is read on focus; this adds the position the label leaves out
+        announce(`Step ${nextIndex + 1} of ${steps.length}`);
     });
 }
 
-function updateStep(nextIndex) {
-    const previousStep = steps[currentStepIndex];
-    if (previousStep) {
-        previousStep.setAttribute('tabindex', '-1');
-        previousStep.classList.remove('is-current-step');
-    }
+function setCurrentStep(nextIndex) {
+    if (nextIndex === currentStepIndex) return;
+    stepBoxes[currentStepIndex].tabIndex = -1;
+    steps[currentStepIndex].classList.remove('is-current-step');
 
     currentStepIndex = nextIndex;
-    const currentStep = steps[currentStepIndex];
-
-    currentStep.setAttribute('tabindex', '0');
-    currentStep.classList.add('is-current-step');
-    currentStep.focus();
-
-    if (announcer) {
-        announcer.textContent = '';
-        requestAnimationFrame(() => {
-            announcer.textContent = `Step ${currentStepIndex + 1} of ${steps.length}: ${currentStep.textContent}`;
-        });
-    }
+    stepBoxes[currentStepIndex].tabIndex = 0;
+    steps[currentStepIndex].classList.add('is-current-step');
 }
 
 // --- ACCESSIBILITY PANEL LOGIC ---
@@ -72,12 +66,18 @@ const btnHighContrast = document.getElementById('btn-high-contrast');
 const btnLargeText = document.getElementById('btn-large-text');
 const body = document.body;
 
-function getStoredFlag(key) {
+// Returns null when nothing is saved or when storage is blocked (private mode, site
+// data disabled). Reading localStorage directly can throw and stop the whole script.
+function getStoredValue(key) {
     try {
-        return localStorage.getItem(key) === 'true';
+        return localStorage.getItem(key);
     } catch {
-        return false;
+        return null;
     }
+}
+
+function getStoredFlag(key) {
+    return getStoredValue(key) === 'true';
 }
 
 function setStoredFlag(key, value) {
@@ -90,7 +90,7 @@ function setStoredFlag(key, value) {
 
 if (btnDarkMode) {
     const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const storedValue = localStorage.getItem('darkMode');
+    const storedValue = getStoredValue('darkMode');
     let isDark = storedValue !== null ? storedValue === 'true' : systemDark;
 
     const applyDarkMode = (dark) => {
@@ -183,6 +183,8 @@ if (navToggle && primaryNav) {
         span.dataset.originalText = span.textContent;
     });
 
+    let announceTimer;
+
     scalerInput.addEventListener('input', () => {
         const base = parseInt(scalerInput.dataset.base, 10);
         const next = Math.max(1, parseInt(scalerInput.value, 10) || 1);
@@ -190,6 +192,13 @@ if (navToggle && primaryNav) {
         ingredientSpans.forEach((span) => {
             span.textContent = scaleText(span.dataset.originalText, ratio);
         });
+
+        // The ingredient list changes silently otherwise. Wait for typing to pause so
+        // entering "12" announces once, not once for "1" and again for "12".
+        clearTimeout(announceTimer);
+        announceTimer = setTimeout(() => {
+            announce(`Ingredients updated for ${next} serving${next !== 1 ? 's' : ''}.`);
+        }, 600);
     });
 })();
 
@@ -231,7 +240,7 @@ function formatQty(n) {
     const prepFilter = document.getElementById('prep-time-filter');
     const servesFilter = document.getElementById('serves-filter');
     const recipeItems = document.querySelectorAll('.recipe-grid li[data-title]');
-    const ann = document.getElementById('announcer');
+    const noResults = document.getElementById('search-no-results');
 
     function filterRecipes() {
         const query = searchInput.value.toLowerCase().trim();
@@ -248,38 +257,65 @@ function formatQty(n) {
             if (show) visible++;
         });
 
-        if (ann) {
-            ann.textContent = '';
-            requestAnimationFrame(() => {
-                ann.textContent = visible === recipeItems.length
-                    ? 'Showing all recipes.'
-                    : `${visible} recipe${visible !== 1 ? 's' : ''} found.`;
-            });
-        }
+        // Sighted users need the empty state too, not just the announcement
+        if (noResults) noResults.hidden = visible !== 0;
+
+        announce(visible === recipeItems.length
+            ? 'Showing all recipes.'
+            : `${visible} recipe${visible !== 1 ? 's' : ''} found.`);
     }
 
-    searchForm.addEventListener('submit', e => e.preventDefault());
+    // Results already update as you type; the Search button runs the same filter so
+    // pressing it (or Enter) always gives feedback instead of doing nothing.
+    searchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        filterRecipes();
+    });
     searchInput.addEventListener('input', filterRecipes);
     prepFilter.addEventListener('change', filterRecipes);
     servesFilter.addEventListener('change', filterRecipes);
 })();
+
+// Units that change form with the amount: "1 cup" but "1 1/2 cups", "1/2 cup".
+const UNIT_FORMS = {
+    cup: 'cups',
+    teaspoon: 'teaspoons',
+    tablespoon: 'tablespoons',
+    clove: 'cloves',
+    slice: 'slices',
+    stalk: 'stalks',
+    packet: 'packets',
+    can: 'cans',
+};
+const UNIT_SINGULAR = Object.fromEntries(
+    Object.entries(UNIT_FORMS).map(([singular, plural]) => [plural, singular])
+);
+
+// shown is the formatted amount ("1 1/2"), so rounding can't leave "1 cups";
+// rest is everything after it, such as " cup granulated sugar"
+function matchUnit(shown, rest) {
+    const qty = parseQty(shown);
+    return rest.replace(/^(\s+)([a-z]+)\b/, (all, space, word) => {
+        if (qty > 1 && UNIT_FORMS[word]) return space + UNIT_FORMS[word];
+        if (qty <= 1 && UNIT_SINGULAR[word]) return space + UNIT_SINGULAR[word];
+        return all;
+    });
+}
 
 function scaleText(text, ratio) {
     if (ratio === 1) return text;
 
     const range = text.match(/^(\d+(?:\s+\d+\/\d+)?(?:\/\d+)?)\s+to\s+(\d+(?:\s+\d+\/\d+)?(?:\/\d+)?)([\s,].*)/);
     if (range) {
-        return `${formatQty(parseQty(range[1]) * ratio)} to ${formatQty(parseQty(range[2]) * ratio)}${range[3]}`;
+        const high = formatQty(parseQty(range[2]) * ratio);
+        return `${formatQty(parseQty(range[1]) * ratio)} to ${high}${matchUnit(high, range[3])}`;
     }
 
-    const mixed = text.match(/^(\d+\s+\d+\/\d+)([\s,].*)/);
-    if (mixed) return `${formatQty(parseQty(mixed[1]) * ratio)}${mixed[2]}`;
-
-    const frac = text.match(/^(\d+\/\d+)([\s,].*)/);
-    if (frac) return `${formatQty(parseQty(frac[1]) * ratio)}${frac[2]}`;
-
-    const whole = text.match(/^(\d+)([\s,].*)/);
-    if (whole) return `${formatQty(parseQty(whole[1]) * ratio)}${whole[2]}`;
+    const single = text.match(/^(\d+\s+\d+\/\d+|\d+\/\d+|\d+)([\s,].*)/);
+    if (single) {
+        const shown = formatQty(parseQty(single[1]) * ratio);
+        return `${shown}${matchUnit(shown, single[2])}`;
+    }
 
     return text;
 }
